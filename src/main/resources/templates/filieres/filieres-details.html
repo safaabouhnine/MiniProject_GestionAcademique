@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Scolarité Manager - Détails Filière</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background-color: #f8f9fa; }
+        .card { border-radius: 15px; border: none; }
+        .section-title { color: #0d6efd; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/"><i class="fas fa-graduation-cap me-2"></i>Scolarité Manager</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" th:href="@{/eleves}"><i class="fas fa-user-graduate me-1"></i>Élèves</a>
+            <a class="nav-link active" th:href="@{/filieres}"><i class="fas fa-book me-1"></i>Filières</a>
+            <a class="nav-link" th:href="@{/cours}"><i class="fas fa-chalkboard-teacher me-1"></i>Cours</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container pb-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white p-3">
+            <h3 class="mb-0"><i class="fas fa-info-circle me-2"></i><span th:text="${'Filière : ' + filiere.nom}"></span></h3>
+        </div>
+        <div class="card-body p-4">
+            <div class="mb-4">
+                <p class="fs-5"><strong>Code académique : </strong> <span class="badge bg-secondary py-2 px-3" th:text="${filiere.code}"></span></p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <h4 class="section-title"><i class="fas fa-users me-2"></i>Élèves inscrits</h4>
+                    <div class="table-responsive">
+                        <table class="table table-hover border">
+                            <thead class="table-light">
+                            <tr><th>Nom</th><th>Prénom</th></tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="e : ${filiere.eleves}">
+                                <td th:text="${e.nom}"></td>
+                                <td th:text="${e.prenom}"></td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(filiere.eleves)}">
+                                <td colspan="2" class="text-center text-muted italic">Aucun élève inscrit</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <h4 class="section-title"><i class="fas fa-book-open me-2"></i>Programme des cours</h4>
+                    <ul class="list-group shadow-sm">
+                        <li th:each="c : ${filiere.cours}" class="list-group-item d-flex justify-content-between align-middle py-3">
+                            <span class="fw-bold" th:text="${c.intitule}"></span>
+                            <span class="badge bg-outline-primary text-primary border border-primary" th:text="${c.code}"></span>
+                        </li>
+                        <li th:if="${#lists.isEmpty(filiere.cours)}" class="list-group-item text-center text-muted">Aucun cours rattaché</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer bg-white p-3 text-end">
+            <a th:href="@{/filieres}" class="btn btn-outline-secondary px-4"><i class="fas fa-arrow-left me-2"></i>Retour à la liste</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
